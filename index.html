@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Health Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --primary-soft: #e6f0ff;
+      --danger: #dc3545;
+      --danger-soft: #ffe6ea;
+      --safe: #198754;
+      --safe-soft: #e6f4ee;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e8f1ff, #fdfbff 50%, #f3f8ff);
+      color: #1b2533;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: #153967;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      background: conic-gradient(from 220deg, #0d6efd, #5dade2, #4dd0e1, #0d6efd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      box-shadow: 0 8px 18px rgba(13, 110, 253, 0.4);
+    }
+
+    .nav-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(13, 110, 253, 0.06);
+      color: #0d6efd;
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0d6efd;
+      box-shadow: 0 0 0 5px rgba(13, 110, 253, 0.25);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(25, 135, 84, 0.06);
+      color: #198754;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e3f6ed;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4vw, 2.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      color: #122843;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, #0d6efd, #5dade2);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      color: #4b6078;
+      font-size: 0.96rem;
+      max-width: 440px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 118, 255, 0.18);
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #1f3b5c;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0d6efd;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 10% 10%, #5dade2 0, #0d6efd 45%, #0045c5 100%);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 26px rgba(13, 110, 253, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(13, 110, 253, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(21, 57, 103, 0.18);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      color: #153967;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: #647995;
+    }
+
+    .hero-meta strong {
+      color: #122843;
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 260px;
+    }
+
+    .card-glass {
+      position: relative;
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.6), rgba(209, 227, 255, 0.9));
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      max-width: 340px;
+      margin-left: auto;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pill-soft {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(13, 110, 253, 0.08);
+      color: #0d6efd;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .status-label {
+      color: #4b6078;
+    }
+
+    .status-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-chip.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status-chip.safe {
+      background: var(--safe-soft);
+      color: var(--safe);
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-card {
+      border-radius: 12px;
+      padding: 8px 9px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.7rem;
+    }
+
+    .mini-label {
+      color: #6b7f99;
+      margin-bottom: 4px;
+    }
+
+    .mini-value {
+      font-weight: 600;
+      color: #153967;
+      font-size: 0.78rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: #6b7f99;
+    }
+
+    .badge-stack {
+      position: absolute;
+      left: -38px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badge-small {
+      border-radius: 14px;
+      padding: 7px 10px;
+      background: rgba(15, 23, 42, 0.94);
+      color: #e5f0ff;
+      font-size: 0.68rem;
+      min-width: 125px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+    }
+
+    .badge-small span {
+      display: block;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .orbital {
+      position: absolute;
+      right: -30px;
+      top: -26px;
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, rgba(13, 110, 253, 0.08));
+      box-shadow: 0 18px 40px rgba(13, 110, 253, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0d6efd;
+      font-size: 2rem;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      inset: 12px;
+      border-radius: inherit;
+      border: 1px dashed rgba(13, 110, 253, 0.4);
+    }
+
+    .app-grid {
+      border-radius: 26px;
+      padding: 20px 18px 18px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .app-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #edf2fa;
+      padding-bottom: 6px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: #6b7f99;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tab span.icon {
+      font-size: 0.9rem;
+    }
+
+    .tab.active {
+      background: var(--primary-soft);
+      color: #0b5ed7;
+      font-weight: 500;
+    }
+
+    .tab-indicator {
+      height: 3px;
+      border-radius: 999px;
+      width: 80px;
+      background: linear-gradient(90deg, #0d6efd, #5dade2);
+      margin-left: 4px;
+    }
+
+    .app-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .form-section {
+      border-radius: 18px;
+      padding: 12px 14px 10px;
+      background: #fbfcff;
+      border: 1px solid #edf2fa;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: #122843;
+    }
+
+    .section-subtitle {
+      font-size: 0.76rem;
+      color: #6b7f99;
+      margin-bottom: 10px;
+    }
+
+    .grid-3,
+    .grid-2,
+    .grid-5 {
+      display: grid;
+      gap: 8px 10px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .grid-5 {
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      color: #6b7f99;
+    }
+
+    .field input,
+    .field select {
+      border-radius: 10px;
+      border: 1px solid #d5deec;
+      padding: 7px 9px;
+      font-size: 0.8rem;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.13s ease, box-shadow 0.13s ease, background 0.13s ease;
+      background: #ffffff;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: rgba(13, 110, 253, 0.7);
+      box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.28);
+      background: #fbfdff;
+    }
+
+    .field small {
+      font-size: 0.68rem;
+      color: #9aa6bd;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 7px 14px;
+      background: #edf2fa;
+      color: #153967;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary span.icon {
+      font-size: 0.9rem;
+    }
+
+    .btn-run {
+      padding: 7px 15px;
+      font-size: 0.82rem;
+      box-shadow: 0 8px 20px rgba(13, 110, 253, 0.35);
+    }
+
+    .result-card {
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      background: #f7f9ff;
+      border: 1px solid #edf2fa;
+    }
+
+    .result-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7a8fb1;
+      margin-bottom: 4px;
+    }
+
+    .result-status {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-status.danger {
+      color: #b02a37;
+    }
+
+    .result-status.safe {
+      color: #146c43;
+    }
+
+    .pill-inline {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid rgba(18, 40, 67, 0.12);
+      color: #4b6078;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .result-message {
+      font-size: 0.8rem;
+      color: #4b6078;
+      margin-bottom: 10px;
+    }
+
+    .tips-list {
+      font-size: 0.75rem;
+      color: #647995;
+      padding-left: 18px;
+      margin: 0 0 4px;
+    }
+
+    .tips-list li + li {
+      margin-top: 2px;
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: #9aa6bd;
+      margin-top: 6px;
+    }
+
+    .result-meta span strong {
+      color: #4b6078;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(205, 212, 230, 0.85);
+      font-size: 0.68rem;
+      color: #7a8fb1;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #9aa6bd;
+      padding: 6px 0 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .card-glass {
+        margin: 0 auto;
+      }
+
+      .badge-stack {
+        left: 8px;
+      }
+
+      .orbital {
+        display: none;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .app-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-section,
+      .result-card {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .page {
+        padding: 18px 14px 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="brand">
+        <div class="brand-logo">🏥</div>
+        <div>
+          AI Health Assistant
+          <div style="font-size: 0.7rem; font-weight: 400; color: #6b7f99">
+            Multi-disease early risk screening
+          </div>
+        </div>
+      </div>
+      <div class="nav-pill">
+        <span class="nav-pill-dot"></span>
+        Live prediction · On-device models
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-pill">Smart triage</span>
+          AI-powered prediction for Diabetes, Heart Disease & Parkinson's
+        </div>
+        <h1 class="hero-title">
+          Predict critical diseases
+          <span>before they get serious.</span>
+        </h1>
+        <p class="hero-subtitle">
+          A calm, clinician-inspired dashboard that helps you screen patients in
+          seconds using evidence-based ML models running locally.
+        </p>
+
+        <div class="hero-points">
+          <div class="chip">
+            <span class="chip-dot"></span>
+            Multi-disease, single workspace
+          </div>
+          <div class="chip">
+            <span class="chip-dot" style="background: #198754"></span>
+            No data leaves your device
+          </div>
+          <div class="chip">
+            <span class="chip-dot" style="background: #fd7e14"></span>
+            Instant, interpretable summaries
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToApp()">
+            Launch Health Studio
+            <span>→</span>
+          </button>
+          <button class="btn-ghost" onclick="scrollToApp()">
+            <span>⏱</span>
+            Typical assessment &lt; 30 seconds
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div><strong>3</strong> prediction modules</div>
+          <div><strong>Clinic-style</strong> form layout</div>
+          <div><strong>Export‑ready</strong> patient notes (copy &amp; paste)</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="card-glass">
+          <div class="card-header">
+            <div>
+              <div style="font-size: 0.78rem; color: #4b6078">Today’s overview</div>
+              <div style="font-size: 0.88rem; font-weight: 600; color: #122843">
+                Risk snapshot
+              </div>
+            </div>
+            <div class="pill-soft">
+              <span style="font-size: 0.8rem">🧬</span>
+              On‑device AI
+            </div>
+          </div>
+
+          <div class="status-row">
+            <div class="status-label">Patient status</div>
+            <div class="status-chip safe">
+              <span style="font-size: 0.7rem">●</span>
+              Low immediate concern
+            </div>
+          </div>
+
+          <div class="mini-metrics">
+            <div class="mini-card">
+              <div class="mini-label">Diabetes</div>
+              <div class="mini-value">Screening</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Cardiac</div>
+              <div class="mini-value">Baseline</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Neurological</div>
+              <div class="mini-value">Stable</div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div>Designed for early detection workflows.</div>
+            <div>Review with a licensed clinician.</div>
+          </div>
+        </div>
+
+        <div class="badge-stack">
+          <div class="badge-small">
+            <span>Clinician‑friendly view</span>
+            Input once, run all predictions side‑by‑side.
+          </div>
+          <div class="badge-small">
+            <span>Explainable outputs</span>
+            Simple language summaries for each model.
+          </div>
+        </div>
+
+        <div class="orbital">
+          <div class="orbital-ring"></div>
+          <span>♥</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="app-section" class="app-grid">
+      <div class="app-tabs">
+        <button class="tab active" data-target="diabetes">
+          <span class="icon">🩸</span>
+          Diabetes
+        </button>
+        <button class="tab" data-target="heart">
+          <span class="icon">❤️</span>
+          Heart disease
+        </button>
+        <button class="tab" data-target="parkinsons">
+          <span class="icon">🧠</span>
+          Parkinson's
+        </button>
+      </div>
+      <div class="tab-indicator"></div>
+
+      <div class="app-body">
+        <!-- LEFT: forms -->
+        <div class="form-section">
+          <!-- Diabetes form -->
+          <div id="form-diabetes">
+            <div class="section-title">Diabetes screening</div>
+            <div class="section-subtitle">
+              Enter routine clinic vitals and lab values. Keep units consistent
+              with your local protocol.
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>Pregnancies</label>
+                <input type="number" id="d-pregnancies" min="0" max="20" value="0" />
+              </div>
+              <div class="field">
+                <label>Glucose (mg/dL)</label>
+                <input type="number" id="d-glucose" min="0" value="120" />
+              </div>
+              <div class="field">
+                <label>Blood pressure (mmHg)</label>
+                <input type="number" id="d-bp" min="0" value="80" />
+              </div>
+
+              <div class="field">
+                <label>Skin thickness</label>
+                <input type="number" id="d-skin" min="0" value="20" />
+              </div>
+              <div class="field">
+                <label>Insulin</label>
+                <input type="number" id="d-insulin" min="0" value="80" />
+              </div>
+              <div class="field">
+                <label>BMI</label>
+                <input type="number" id="d-bmi" min="0" step="0.1" value="25" />
+              </div>
+
+              <div class="field">
+                <label>Diabetes pedigree function</label>
+                <input type="number" id="d-dpf" min="0" step="0.01" value="0.5" />
+              </div>
+              <div class="field">
+                <label>Age (years)</label>
+                <input type="number" id="d-age" min="1" max="120" value="30" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="resetDiabetes()">
+                <span class="icon">↺</span>
+                Reset fields
+              </button>
+              <button class="btn-primary btn-run" onclick="runDiabetes()">
+                <span>Run diabetes prediction</span>
+                <span>⏵</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Heart form -->
+          <div id="form-heart" style="display: none">
+            <div class="section-title">Heart disease screening</div>
+            <div class="section-subtitle">
+              Mirror your standard cardiac risk intake. Use resting values where
+              applicable.
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>Age (years)</label>
+                <input type="number" id="h-age" min="1" max="120" value="50" />
+              </div>
+              <div class="field">
+                <label>Sex</label>
+                <select id="h-sex">
+                  <option value="1">Male</option>
+                  <option value="0">Female</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Chest pain type</label>
+                <select id="h-cp">
+                  <option value="0">Typical angina</option>
+                  <option value="1">Atypical angina</option>
+                  <option value="2">Non‑anginal pain</option>
+                  <option value="3">Asymptomatic</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Resting BP (mmHg)</label>
+                <input type="number" id="h-trestbps" min="0" value="120" />
+              </div>
+              <div class="field">
+                <label>Cholesterol (mg/dL)</label>
+                <input type="number" id="h-chol" min="0" value="200" />
+              </div>
+              <div class="field">
+                <label>Fasting blood sugar &gt; 120 mg/dL?</label>
+                <select id="h-fbs">
+                  <option value="0">No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Resting ECG</label>
+                <select id="h-restecg">
+                  <option value="0">Normal</option>
+                  <option value="1">ST‑T abnormality</option>
+                  <option value="2">Left ventricular hypertrophy</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Max heart rate</label>
+                <input type="number" id="h-thalach" min="0" value="150" />
+              </div>
+              <div class="field">
+                <label>Exercise‑induced angina</label>
+                <select id="h-exang">
+                  <option value="0">No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Oldpeak (ST depression)</label>
+                <input type="number" id="h-oldpeak" min="0" step="0.1" value="1" />
+              </div>
+              <div class="field">
+                <label>Slope of ST segment</label>
+                <select id="h-slope">
+                  <option value="0">Upsloping</option>
+                  <option value="1">Flat</option>
+                  <option value="2">Downsloping</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Major vessels (0–3)</label>
+                <select id="h-ca">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Thalassemia</label>
+                <select id="h-thal">
+                  <option value="1">Normal</option>
+                  <option value="2">Fixed defect</option>
+                  <option value="3">Reversible defect</option>
+                </select>
+                <small>Encoded as 1, 2 or 3</small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="resetHeart()">
+                <span class="icon">↺</span>
+                Reset fields
+              </button>
+              <button class="btn-primary btn-run" onclick="runHeart()">
+                <span>Run heart prediction</span>
+                <span>⏵</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Parkinson's form -->
+          <div id="form-parkinsons" style="display: none">
+            <div class="section-title">Parkinson's screening</div>
+            <div class="section-subtitle">
+              Voice‑based feature set. Enter values in the same order used during
+              model training.
+            </div>
+            <div class="grid-5">
+              <div class="field">
+                <label>Fo</label>
+                <input type="number" id="p-0" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>Fhi</label>
+                <input type="number" id="p-1" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>Flo</label>
+                <input type="number" id="p-2" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>Jitter%</label>
+                <input type="number" id="p-3" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>JitterAbs</label>
+                <input type="number" id="p-4" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>RAP</label>
+                <input type="number" id="p-5" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>PPQ</label>
+                <input type="number" id="p-6" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>DDP</label>
+                <input type="number" id="p-7" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>Shimmer</label>
+                <input type="number" id="p-8" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>Shimmer dB</label>
+                <input type="number" id="p-9" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>APQ3</label>
+                <input type="number" id="p-10" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>APQ5</label>
+                <input type="number" id="p-11" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>APQ</label>
+                <input type="number" id="p-12" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>DDA</label>
+                <input type="number" id="p-13" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>NHR</label>
+                <input type="number" id="p-14" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>HNR</label>
+                <input type="number" id="p-15" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>RPDE</label>
+                <input type="number" id="p-16" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>DFA</label>
+                <input type="number" id="p-17" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>Spread1</label>
+                <input type="number" id="p-18" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>Spread2</label>
+                <input type="number" id="p-19" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>D2</label>
+                <input type="number" id="p-20" step="0.0001" />
+              </div>
+              <div class="field">
+                <label>PPE</label>
+                <input type="number" id="p-21" step="0.0001" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-secondary" onclick="resetParkinsons()">
+                <span class="icon">↺</span>
+                Reset fields
+              </button>
+              <button class="btn-primary btn-run" onclick="runParkinsons()">
+                <span>Run Parkinson's prediction</span>
+                <span>⏵</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: results -->
+        <div class="result-card" id="result-card">
+          <div class="result-label">Prediction summary</div>
+          <div class="result-status safe" id="result-status">
+            <span id="result-icon">🩺</span>
+            <span id="result-title">Awaiting input</span>
+            <span class="pill-inline" id="result-pill">Run a prediction to begin</span>
+          </div>
+          <p class="result-message" id="result-message">
+            Choose a module on the left, enter the available clinical values, then run a prediction.
+            Results are for decision support only and must be reviewed by a licensed clinician.
+          </p>
+
+          <ul class="tips-list" id="result-tips">
+            <li>Use up‑to‑date vitals and lab values.</li>
+            <li>Confirm abnormal predictions with standard diagnostic workflows.</li>
+          </ul>
+
+          <div class="tag-row" id="result-tags">
+            <div class="tag">No data has been sent to any server.</div>
+            <div class="tag">Models run locally inside this app.</div>
+          </div>
+
+          <div class="result-meta">
+            <span id="result-meta-left">
+              Last run: <strong>not yet started</strong>
+            </span>
+            <span id="result-meta-right">
+              Module: <strong>—</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    AI Health Assistant · This tool is for educational and triage support only and is not a substitute
+    for professional medical diagnosis or treatment.
+  </footer>
+
+  <script>
+    const API_BASE = "";
+
+    function scrollToApp() {
+      document.getElementById("app-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    const tabs = document.querySelectorAll(".tab");
+    const forms = {
+      diabetes: document.getElementById("form-diabetes"),
+      heart: document.getElementById("form-heart"),
+      parkinsons: document.getElementById("form-parkinsons"),
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-target");
+
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        Object.entries(forms).forEach(([key, el]) => {
+          el.style.display = key === target ? "block" : "none";
+        });
+
+        document.getElementById("result-meta-right").innerHTML =
+          'Module: <strong>' +
+          (target === "diabetes"
+            ? "Diabetes"
+            : target === "heart"
+            ? "Heart disease"
+            : "Parkinson&#39;s") +
+          "</strong>";
+      });
+    });
+
+    function setResult({ module, level, status, message, tips, raw }) {
+      const statusEl = document.getElementById("result-status");
+      const titleEl = document.getElementById("result-title");
+      const pillEl = document.getElementById("result-pill");
+      const msgEl = document.getElementById("result-message");
+      const tipsEl = document.getElementById("result-tips");
+      const metaLeft = document.getElementById("result-meta-left");
+      const metaRight = document.getElementById("result-meta-right");
+      const iconEl = document.getElementById("result-icon");
+
+      statusEl.classList.remove("danger", "safe");
+      statusEl.classList.add(level === "danger" ? "danger" : "safe");
+
+      iconEl.textContent = module === "diabetes" ? "🩸" : module === "heart" ? "❤️" : "🧠";
+      titleEl.textContent = status;
+      pillEl.textContent = level === "danger" ? "Higher‑risk profile" : "Lower‑risk profile";
+      msgEl.textContent = message;
+
+      tipsEl.innerHTML = "";
+      (tips || []).forEach((t) => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        tipsEl.appendChild(li);
+      });
+
+      const now = new Date();
+      metaLeft.innerHTML =
+        "Last run: <strong>" +
+        now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) +
+        "</strong>";
+      metaRight.innerHTML =
+        "Module: <strong>" +
+        (module === "diabetes" ? "Diabetes" : module === "heart" ? "Heart disease" : "Parkinson&#39;s") +
+        "</strong>";
+    }
+
+    async function runDiabetes() {
+      const payload = {
+        Pregnancies: Number(document.getElementById("d-pregnancies").value || 0),
+        Glucose: Number(document.getElementById("d-glucose").value || 0),
+        BloodPressure: Number(document.getElementById("d-bp").value || 0),
+        SkinThickness: Number(document.getElementById("d-skin").value || 0),
+        Insulin: Number(document.getElementById("d-insulin").value || 0),
+        BMI: Number(document.getElementById("d-bmi").value || 0),
+        DPF: Number(document.getElementById("d-dpf").value || 0),
+        Age: Number(document.getElementById("d-age").value || 0),
+      };
+
+      try {
+        const res = await fetch(API_BASE + "/api/diabetes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("Request failed");
+        const data = await res.json();
+        setResult({
+          module: "diabetes",
+          level: data.level,
+          status: data.status,
+          message: data.message,
+          tips:
+            data.level === "danger"
+              ? [
+                  "Arrange follow‑up with a diabetologist or primary care physician.",
+                  "Review lifestyle, nutrition and activity plan.",
+                  "Consider confirmatory lab testing as per local guidelines.",
+                ]
+              : [
+                  "Maintain healthy diet and regular physical activity.",
+                  "Schedule periodic blood sugar checks.",
+                  "Educate patient on early warning signs and symptoms.",
+                ],
+        });
+      } catch (err) {
+        setResult({
+          module: "diabetes",
+          level: "danger",
+          status: "Unable to reach model",
+          message:
+            "We could not connect to the prediction service. Ensure the backend is running and try again.",
+          tips: [
+            "Start the FastAPI server with: python app.py",
+            "Check that your browser is allowed to call http://localhost:8000.",
+          ],
+        });
+      }
+    }
+
+    async function runHeart() {
+      const payload = {
+        age: Number(document.getElementById("h-age").value || 0),
+        sex: Number(document.getElementById("h-sex").value || 0),
+        cp: Number(document.getElementById("h-cp").value || 0),
+        trestbps: Number(document.getElementById("h-trestbps").value || 0),
+        chol: Number(document.getElementById("h-chol").value || 0),
+        fbs: Number(document.getElementById("h-fbs").value || 0),
+        restecg: Number(document.getElementById("h-restecg").value || 0),
+        thalach: Number(document.getElementById("h-thalach").value || 0),
+        exang: Number(document.getElementById("h-exang").value || 0),
+        oldpeak: Number(document.getElementById("h-oldpeak").value || 0),
+        slope: Number(document.getElementById("h-slope").value || 0),
+        ca: Number(document.getElementById("h-ca").value || 0),
+        thal: Number(document.getElementById("h-thal").value || 0),
+      };
+
+      try {
+        const res = await fetch(API_BASE + "/api/heart", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("Request failed");
+        const data = await res.json();
+        setResult({
+          module: "heart",
+          level: data.level,
+          status: data.status,
+          message: data.message,
+          tips:
+            data.level === "danger"
+              ? [
+                  "Escalate for cardiology review when appropriate.",
+                  "Re‑check vitals and repeat ECG if indicated.",
+                  "Discuss medication adherence and lifestyle factors.",
+                ]
+              : [
+                  "Encourage ongoing heart‑healthy lifestyle habits.",
+                  "Re‑evaluate periodically or when new symptoms arise.",
+                  "Document results in the patient record.",
+                ],
+        });
+      } catch (err) {
+        setResult({
+          module: "heart",
+          level: "danger",
+          status: "Unable to reach model",
+          message:
+            "We could not connect to the prediction service. Ensure the backend is running and try again.",
+          tips: [
+            "Start the FastAPI server with: python app.py",
+            "Check firewall or browser restrictions for localhost:8000.",
+          ],
+        });
+      }
+    }
+
+    async function runParkinsons() {
+      const values = [];
+      for (let i = 0; i < 22; i++) {
+        const v = Number(document.getElementById(`p-${i}`).value || 0);
+        values.push(v);
+      }
+
+      const payload = { values };
+
+      try {
+        const res = await fetch(API_BASE + "/api/parkinsons", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("Request failed");
+        const data = await res.json();
+        setResult({
+          module: "parkinsons",
+          level: data.level,
+          status: data.status,
+          message: data.message,
+          tips:
+            data.level === "danger"
+              ? [
+                  "Arrange specialist neurological assessment.",
+                  "Review symptom history and functional impact.",
+                  "Discuss support resources and follow‑up plan.",
+                ]
+              : [
+                  "Continue routine neurological observation where indicated.",
+                  "Educate patient on early motor and non‑motor symptoms.",
+                  "Re‑screen if new concerns emerge.",
+                ],
+        });
+      } catch (err) {
+        setResult({
+          module: "parkinsons",
+          level: "danger",
+          status: "Unable to reach model",
+          message:
+            "We could not connect to the prediction service. Ensure the backend is running and try again.",
+          tips: [
+            "Start the FastAPI server with: python app.py",
+            "Verify that the browser is allowed to call http://localhost:8000.",
+          ],
+        });
+      }
+    }
+
+    function resetDiabetes() {
+      document.getElementById("d-pregnancies").value = 0;
+      document.getElementById("d-glucose").value = 120;
+      document.getElementById("d-bp").value = 80;
+      document.getElementById("d-skin").value = 20;
+      document.getElementById("d-insulin").value = 80;
+      document.getElementById("d-bmi").value = 25;
+      document.getElementById("d-dpf").value = 0.5;
+      document.getElementById("d-age").value = 30;
+    }
+
+    function resetHeart() {
+      document.getElementById("h-age").value = 50;
+      document.getElementById("h-sex").value = "1";
+      document.getElementById("h-cp").value = "0";
+      document.getElementById("h-trestbps").value = 120;
+      document.getElementById("h-chol").value = 200;
+      document.getElementById("h-fbs").value = "0";
+      document.getElementById("h-restecg").value = "0";
+      document.getElementById("h-thalach").value = 150;
+      document.getElementById("h-exang").value = "0";
+      document.getElementById("h-oldpeak").value = 1;
+      document.getElementById("h-slope").value = "0";
+      document.getElementById("h-ca").value = "0";
+      document.getElementById("h-thal").value = "1";
+    }
+
+    function resetParkinsons() {
+      for (let i = 0; i < 22; i++) {
+        document.getElementById(`p-${i}`).value = "";
+      }
+    }
+  </script>
+</body>
+
+</html>
+
